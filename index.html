@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>SIM Data Base | TeamRedXhacker — Professional Lookup</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter + SF Mono style -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 15% 30%, #0b0e17, #020408);
+            font-family: 'Inter', sans-serif;
+            padding: 1.2rem 1rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* main glass container */
+        .master-container {
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(8, 12, 22, 0.82);
+            backdrop-filter: blur(14px);
+            border-radius: 2.2rem;
+            border: 1px solid rgba(0, 230, 250, 0.35);
+            box-shadow: 0 35px 60px rgba(0, 0, 0, 0.6), 0 0 0 0.8px rgba(0, 210, 255, 0.2);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* ===== HEADER ===== */
+        .hero-header {
+            padding: 1.8rem 1.5rem 1rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.25);
+        }
+
+        .logo-holder {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-img {
+            width: 92px;
+            height: 92px;
+            object-fit: cover;
+            border-radius: 38px;
+            background: #0a1020;
+            padding: 6px;
+            border: 1.5px solid #0ff;
+            box-shadow: 0 8px 20px rgba(0, 255, 255, 0.2);
+            transition: 0.2s;
+        }
+
+        .owner-name {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(130deg, #FFFFFF, #7bcbff, #2a7fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            margin-top: 6px;
+        }
+
+        .trust-badge {
+            background: rgba(0, 180, 255, 0.2);
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #b5e4ff;
+            margin-top: 8px;
+            backdrop-filter: blur(4px);
+        }
+
+        .description-area {
+            text-align: center;
+            padding: 0.8rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.5);
+            color: #cbe5fe;
+            border-bottom: 1px solid rgba(0, 190, 255, 0.3);
+            letter-spacing: 0.2px;
+        }
+
+        /* search panel */
+        .search-panel {
+            padding: 1.6rem 1.5rem 0.5rem;
+        }
+
+        .input-group-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .neo-input {
+            background: #0c1120e6;
+            border: 1.8px solid #2e4a70;
+            border-radius: 60px;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #f2f9ff;
+            outline: none;
+            transition: all 0.2s;
+            font-family: 'Inter', monospace;
+        }
+
+        .neo-input:focus {
+            border-color: #2ec0ff;
+            box-shadow: 0 0 0 3px rgba(46, 192, 255, 0.3);
+            background: #0f1628;
+        }
+
+        .search-btn-glow {
+            background: linear-gradient(105deg, #0a66ff, #00b5ff);
+            border: none;
+            border-radius: 60px;
+            padding: 1rem;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 16px rgba(0, 100, 250, 0.5);
+        }
+
+        .search-btn-glow:active {
+            transform: scale(0.97);
+        }
+
+        /* results wrapper: multiple cards */
+        .results-stack {
+            margin: 1rem 1.2rem 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* individual SIM record card */
+        .sim-record-card {
+            background: rgba(10, 16, 28, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 1.8rem;
+            border-left: 5px solid #2ec0ff;
+            border-right: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .card-header-mini {
+            background: rgba(0, 20, 40, 0.7);
+            padding: 0.8rem 1.2rem;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header-mini i {
+            font-size: 1.2rem;
+            color: #2ec0ff;
+        }
+
+        .card-header-mini span {
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: #bbdcff;
+            text-transform: uppercase;
+        }
+
+        .record-index {
+            margin-left: auto;
+            background: #0e1a2a;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: bold;
+            color: #7bc5ff;
+        }
+
+        .details-grid {
+            padding: 0.8rem 1rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .detail-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 10px 14px;
+            border-radius: 20px;
+            border-right: 1px solid rgba(46, 192, 255, 0.3);
+        }
+
+        .detail-label {
+            font-weight: 700;
+            font-size: 0.7rem;
+            color: #bfdbff;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .detail-value {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #ffffff;
+            word-break: break-word;
+            text-align: right;
+            max-width: 65%;
+            font-family: 'Inter', monospace;
+            background: linear-gradient(135deg, #fff, #e0f0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 2px rgba(0,255,255,0.2);
+        }
+
+        /* if no data placeholder */
+        .empty-friendly {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 28px;
+            padding: 1.2rem;
+            text-align: center;
+            color: #8ba9dd;
+            margin: 0.5rem 1.2rem;
+        }
+
+        .error-box {
+            background: rgba(255, 70, 90, 0.2);
+            border-left: 4px solid #ff5e6b;
+            padding: 1rem;
+            border-radius: 24px;
+            margin: 0.5rem 1.2rem;
+            color: #ffc5c5;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .loading-overlay {
+            background: rgba(0, 0, 0, 0.65);
+            border-radius: 32px;
+            margin: 0.8rem 1.2rem;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .spinner-neon {
+            width: 48px;
+            height: 48px;
+            border: 3px solid rgba(0, 200, 255, 0.2);
+            border-top: 3px solid #0af;
+            border-radius: 50%;
+            animation: spinRound 0.7s linear infinite;
+        }
+
+        @keyframes spinRound {
+            to { transform: rotate(360deg); }
+        }
+
+        .contact-zone {
+            padding: 0.3rem 1.5rem 1.8rem;
+        }
+
+        .whatsapp-direct {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(105deg, #102433, #031020);
+            border: 1px solid #2ea0ff;
+            border-radius: 60px;
+            padding: 0.9rem;
+            font-weight: 800;
+            color: #eef5ff;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .footer-credit {
+            text-align: center;
+            font-size: 0.6rem;
+            color: #4c6e96;
+            padding: 0.8rem 0 1rem;
+            border-top: 1px solid rgba(72, 150, 200, 0.2);
+            margin-top: 0.3rem;
+        }
+
+        @media (max-width: 500px) {
+            .detail-line {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            .detail-value {
+                text-align: left;
+                max-width: 100%;
+            }
+            .owner-name {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="master-container">
+    <!-- header: logo + Muzamil Khan -->
+    <div class="hero-header">
+        <div class="logo-holder">
+            <img class="logo-img" src="https://i.ibb.co/chbG6h8d/92-318-3928892-20260417-143628.jpg" alt="TeamRedXhacker Logo" onerror="this.src='https://placehold.co/92x92?text=RX'">
+        </div>
+        <div class="owner-name">Muzamil Khan</div>
+        <div class="trust-badge"><i class="fas fa-shield-alt"></i> TeamRedXhacker</div>
+    </div>
+    <div class="description-area">
+        <i class="fas fa-database"></i> This Website is created only For educational purpose, owner will never responsible for any type of misuse.
+    </div>
+
+    <!-- search section -->
+    <div class="search-panel">
+        <div class="input-group-flex">
+            <input type="text" id="searchInputField" class="neo-input" placeholder="03******892/42101****1" autocomplete="off">
+            <button id="searchMainBtn" class="search-btn-glow"><i class="fas fa-fingerprint"></i> Start Hack</button>
+        </div>
+    </div>
+
+    <!-- dynamic results area (cards will be injected here) -->
+    <div id="liveResultZone"></div>
+
+    <!-- contact owner + footer -->
+    <div class="contact-zone">
+        <a href="https://wa.me/923183928892?text=aslamelkum%20Muzamil%20kese%20ho%20bro" target="_blank" rel="noopener noreferrer" class="whatsapp-direct">
+            <i class="fab fa-whatsapp"></i> Contact Owner <i class="fas fa-comment-dots"></i>
+        </a>
+        <div class="footer-credit">
+            <i class="fas fa-lock"></i> TeamRedXhacker |©copyright 2026 | Muzamil Khan
+        </div>
+    </div>
+</div>
+
+<script>
+    // API endpoint (exactly as given)
+    const API_ENDPOINT = "https://blacksimdetail.vercel.app/public_apis/simdetailsapi.php";
+    
+    // DOM elements
+    const searchInput = document.getElementById('searchInputField');
+    const searchBtn = document.getElementById('searchMainBtn');
+    const resultZone = document.getElementById('liveResultZone');
+    
+    // Helper: clear and show loading
+    function showLoadingState() {
+        resultZone.innerHTML = `
+            <div class="loading-overlay">
+                <div class="spinner-neon"></div>
+                <div style="color:#9acdff; font-weight:500;"><i class="fas fa-sync-alt fa-fw"></i> Fetching SIM records ...</div>
+                <div style="font-size:11px; color:#5f7faf;">TeamRedXhacker secure layer</div>
+            </div>
+        `;
+    }
+    
+    // display error professionally
+    function displayErrorMessage(msg) {
+        resultZone.innerHTML = `
+            <div class="error-box">
+                <i class="fas fa-exclamation-triangle" style="margin-right:8px;"></i> ${escapeHtml(msg)}
+            </div>
+        `;
+    }
+    
+    // escape HTML safely
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str).replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    // Capitalize first letter for labels
+    function beautifyKey(key) {
+        const labelMap = {
+            'name': 'Full Name',
+            'cnic': 'CNIC Number',
+            'father_name': 'Father Name',
+            'mobile': 'Mobile Number',
+            'number': 'Mobile Number',
+            'sim_number': 'SIM Serial',
+            'operator': 'Network Operator',
+            'address': 'Address',
+            'city': 'City',
+            'dob': 'Date of Birth',
+            'issue_date': 'Issue Date',
+            'status': 'SIM Status',
+            'owner': 'Owner Name',
+            'registered_on': 'Registered On',
+            'region': 'Region',
+            'cnic_no': 'CNIC Number',
+            'full_name': 'Full Name',
+            'country': 'Country',
+            'sim_type': 'SIM Type',
+            'network': 'Network'
+        };
+        let lower = key.toLowerCase();
+        if (labelMap[lower]) return labelMap[lower];
+        return key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+    }
+    
+    // create a single SIM record card (beautiful & bold but compact)
+    function createRecordCard(record, index) {
+        if (!record || typeof record !== 'object') return '';
+        const entries = Object.entries(record);
+        if (entries.length === 0) return '';
+        
+        let detailsHtml = '';
+        for (let [key, value] of entries) {
+            let displayValue = (value === undefined || value === null || value === '') ? '—' : String(value);
+            const niceLabel = beautifyKey(key);
+            detailsHtml += `
+                <div class="detail-line">
+                    <span class="detail-label"><i class="fas fa-circle-info" style="font-size:9px; margin-right:5px;"></i> ${escapeHtml(niceLabel)}</span>
+                    <span class="detail-value">${escapeHtml(displayValue)}</span>
+                </div>
+            `;
+        }
+        
+        // show card with optional record number if multiple
+        const recordBadge = index !== undefined ? `<div class="record-index">RECORD ${index+1}</div>` : '<div class="record-index"><i class="fas fa-sim-card"></i></div>';
+        
+        return `
+            <div class="sim-record-card">
+                <div class="card-header-mini">
+                    <i class="fas fa-id-card"></i>
+                    <span>SUBSCRIBER PROFILE</span>
+                    ${recordBadge}
+                </div>
+                <div class="details-grid">
+                    ${detailsHtml}
+                </div>
+            </div>
+        `;
+    }
+    
+    // MAIN RENDER: handles multiple records (array of objects) — each in separate card
+    function renderMultiRecords(apiResponse) {
+        // check status error
+        if (apiResponse.status === 'error') {
+            let errMessage = apiResponse.message || 'Invalid number / CNIC or no data.';
+            displayErrorMessage(errMessage);
+            return false;
+        }
+        
+        let dataArray = apiResponse.data;
+        if (!dataArray || !Array.isArray(dataArray) || dataArray.length === 0) {
+            let msg = apiResponse.message || 'No SIM details found for given input.';
+            displayErrorMessage(msg);
+            return false;
+        }
+        
+        // generate cards for each record (supports 1, 4 or more)
+        let allCardsHtml = `<div class="results-stack">`;
+        for (let i = 0; i < dataArray.length; i++) {
+            const record = dataArray[i];
+            if (record && typeof record === 'object') {
+                allCardsHtml += createRecordCard(record, i);
+            }
+        }
+        allCardsHtml += `</div>`;
+        
+        // optional: add note if multiple found
+        let extraInfo = '';
+        if (dataArray.length > 1) {
+            extraInfo = `<div style="margin: -0.5rem 1.5rem 0.5rem; text-align:center; font-size:0.7rem; background:#0b1422; border-radius:50px; padding:6px; color:#7ab3ff;"><i class="fas fa-layer-group"></i> ${dataArray.length} SIM profiles found — displayed above</div>`;
+        }
+        
+        resultZone.innerHTML = allCardsHtml + extraInfo;
+        return true;
+    }
+    
+    // FETCH logic with loading and professional error
+    async function fetchSIMData(query) {
+        if (!query || query.trim() === "") {
+            displayErrorMessage("❗ Please enter a valid CNIC or Mobile number.");
+            return;
+        }
+        
+        // show loading animation
+        showLoadingState();
+        
+        const cleanQuery = query.trim();
+        const params = new URLSearchParams();
+        params.append('number', cleanQuery);
+        const requestUrl = `${API_ENDPOINT}?${params.toString()}`;
+        
+        try {
+            const abortCtrl = new AbortController();
+            const timeout = setTimeout(() => abortCtrl.abort(), 18000); // 18 sec timeout
+            const response = await fetch(requestUrl, {
+                method: 'GET',
+                headers: { 'Accept': 'application/json' },
+                signal: abortCtrl.signal
+            });
+            clearTimeout(timeout);
+            
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status} - server refused`);
+            }
+            
+            const jsonData = await response.json();
+            // render with multi-card support
+            renderMultiRecords(jsonData);
+        } catch (err) {
+            console.error("API error:", err);
+            let userMsg = "⚠️ Network / CORS error. Could not reach SIM database.";
+            if (err.name === 'AbortError') userMsg = "⏱️ Request timeout. Server busy, try again.";
+            else if (err.message.includes('fetch')) userMsg = "🔌 Connection failed. Check internet & API endpoint.";
+            displayErrorMessage(`${userMsg}<br><small style="opacity:0.7;">${escapeHtml(err.message)}</small>`);
+        }
+    }
+    
+    // event binding
+    searchBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        fetchSIMData(searchInput.value);
+    });
+    
+    searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            fetchSIMData(searchInput.value);
+        }
+    });
+    
+    // initial idle message (professional empty state)
+    resultZone.innerHTML = `
+        <div class="empty-friendly">
+            <i class="fas fa-shield-haltered" style="font-size:1.3rem; margin-bottom:6px; display:inline-block;"></i>
+            <p style="font-weight:500; margin-top:5px;">Enter the number, click “Start hack”, then copy  CNIC Of and Enter  click “Start hack” again, and you will get full details..</p>
+            <small style="color:#5f84b0;">FOR MORE CLICK CONTECT</small>
+        </div>
+    `;
+    
+    // fix broken logo fallback
+    const logoElement = document.querySelector('.logo-img');
+    if (logoElement) {
+        logoElement.onerror = () => { logoElement.src = 'https://placehold.co/92x92?text=RX'; };
+    }
+    
+    // Additional improvement: if API returns data like [ 
